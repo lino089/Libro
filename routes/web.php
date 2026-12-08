@@ -1,19 +1,40 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\User\UserController;
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->named('login');
-    Route::post('/login', [AuthController::class, 'login'])->named('login.process');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
 
-    Route::get('/register', [AuthController::class, 'showRegister'])->named('register');
-    Route::post('/register', [AuthController::class, 'register'])->named('register.process');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 });
 
-Route::middleware('role:admin')->group(function () {});
 
-Route::middleware('role:user')->group(function () {});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+        Route::get('/kelola-buku', [AdminController::class, 'kelolaBuku'])->name('kelola-buku');
+        Route::get('/kelola-pengguna', [AdminController::class, 'kelolaPengguna'])->name('kelola-pengguna');
+        Route::get('/kelola-peminjaman', [AdminController::class, 'kelolaPeminjaman'])->name('kelola-peminjaman');
+        Route::get('/profil', [AdminController::class, 'profil'])->name('profil');
+    });
 
+Route::middleware(['auth', 'role:user'])
+    ->prefix('user')
+    ->name('user.')
+    ->group(function (){
+        Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
+        Route::get('/daftar-buku', [UserController::class, 'daftarBuku'])->name('daftar-buku');
+        Route::get('/peminjaman', [UserController::class, 'peminjaman'])->name('peminjaman');
+        Route::get('/profil', [UserController::class, 'profil'])->name('profil');
+    });
