@@ -42,20 +42,21 @@ class AuthController extends Controller
     {
         $credential = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:255|unique:user,email',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed'
         ]);
 
         $user = User::create([
             'name' => $credential['name'],
             'email' => $credential['email'],
-            'password' => $credential['password']
+            'password' => $credential['password'],
+            'role' => 'user'
         ]);
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard');
+        return redirect()->route('admin.dashboard');
     }
 
     // 3. Logout
