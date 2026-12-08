@@ -6,9 +6,22 @@
     <title>Login</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="mx-auto min-h-screen bg-gray-100 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white border border-slate-200 shadow-xs rounded-lg p-4">
-        
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-slate-200 shadow-xl rounded-xl p-4">
+        <h1 class="text-center font-bold text-2xl mb-5">Login</h1>
+        <form action="" method="post" class="flex flex-col">
+            @csrf
+            <label for="email" class="font-semibold">Email</label>
+            <input type="email" id="email" name="email" placeholder="Masukan Email Anda" class="p-2 border border-slate-200 rounded-lg">
+            
+            <br>
+            <label for="pass" class="font-semibold">Password</label>
+            <input type="password" id="pass" name="pass" placeholder="Masukan Kata sandi Anda" class="p-2 border border-slate-200 rounded-lg">
+
+            <br>
+            <button type="submit" class="bg-blue-600 rounded-lg p-2 text-white font-semibold hover:bg-blue-400 hover:font-bold cursor-pointer transition-all duration-200 ease-in-out">Login</button>
+            <span class="text-center text-xs mt-2">Belum punya akun? <a href="{{ route('register') }}" class="text-blue-700 hover:underline hover:text-blue-400">Daftar</a></span>
+        </form>
     </div>
 </body>
 </html>
