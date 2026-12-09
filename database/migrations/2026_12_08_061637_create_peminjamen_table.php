@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use PHPUnit\Logging\OpenTestReporting\Status;
 
 return new class extends Migration {
     /**
@@ -16,6 +17,7 @@ return new class extends Migration {
             $table->foreignId('book_id')->constrained('books')->cascadeOnUpdate();
             $table->date('tgl_pinjam');
             $table->date('tgl_kembali')->nullable();
+            $table->enum('status', ['pending', 'reject', 'confirmed']);
             $table->timestamps();
         });
     }

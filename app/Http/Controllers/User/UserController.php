@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 class UserController extends Controller
 {
     public function daftarBuku(){
-        return view('user.daftar-buku');
+        return view('user.daftar_buku');
     }
 
     public function dashboard(){
