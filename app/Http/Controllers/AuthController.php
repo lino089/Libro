@@ -24,7 +24,11 @@ class AuthController extends Controller
         if (Auth::attempt($credential)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'));
+            $target = match ($request->user()->role){
+                'admin' => route('admin.dashboard'),
+                default => route('user.dashboard')
+            };
+            return redirect($target);
         }
 
         return back()->withErrors([
@@ -56,7 +60,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('user.dashboard');
     }
 
     // 3. Logout

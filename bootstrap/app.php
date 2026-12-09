@@ -16,6 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class
         ]);
+
+        $middleware->redirectUsersTo(function (Request $request){
+            return $request->user()?->role == 'admin'
+                ? route('admin.dashboard')
+                : route('user.dashboard');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

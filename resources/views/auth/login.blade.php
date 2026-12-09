@@ -24,10 +24,10 @@
             </div>
 
             <div class="flex flex-col mb-5">
-                <label for="pass" class="font-semibold">Password</label>
-                <input type="password" id="pass" name="pass" placeholder="Masukan Kata sandi Anda"
+                <label for="password" class="font-semibold">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukan Kata sandi Anda"
                     class="p-2 border border-slate-200 rounded-lg">
-                @error('email')
+                @error('password')
                     <p class="text-red-600">{{ $message }}</p>
                 @enderror
             </div>
