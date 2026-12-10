@@ -12,15 +12,15 @@ class AdminController extends Controller
     }
 
     public function kelolaBuku(){
-        return view('admin.kelola-buku');
+        return view('admin.kelola_buku');
     }
 
     public function kelolaPeminjaman(){
-        return view('admin.kelola-peminjaman');
+        return view('admin.kelola_peminjaman');
     }
 
     public function kelolaPengguna(){
-        return view('admin.kelola-pengguna');
+        return view('admin.kelola_pengguna');
     }
 
     public function profil(){
