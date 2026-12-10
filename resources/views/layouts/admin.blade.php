@@ -39,7 +39,7 @@
             </div>
         </aside>
 
-        <main class="p-5">
+        <main class="flex-1 p-5">
             @yield('content')
         </main>
     </div>

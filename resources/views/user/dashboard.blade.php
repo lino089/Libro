@@ -16,12 +16,12 @@
         </div>
     </div>
     <br>
-    <div class="grid grid-cols-1 lg:grid-1 w-full gap-3">
+    <div class="grid grid-cols-1 w-full gap-3">
         <h1 class="text-xl font-semibold">Daftar Buku Dipinjam</h1>
         <div class="bg-white border border-slate-200 rounded-lg p-2 px-8 shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse">
-                    <thead class="w-full">
+                    <thead>
                         <tr class="flex justify-between uppercase font-semibold text-[14px] text-slate-600 border-b border-slate-300">
                             <th class="px-4 py-1">Judul</th>
                             <th class="px-4 py-1">Tanggal Pinjam</th>
