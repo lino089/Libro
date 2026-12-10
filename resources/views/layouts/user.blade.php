@@ -16,7 +16,21 @@
             <h1 class="font-bold text-2xl">Libro</h1>
         </div>
 
-        <button class="text-2xl text-slate-600"><i class="bi bi-person-circle"></i></button>
+        <div class="relative" id="profile-dropdown-container">
+            <button id="profile-btn" type="button" aria-expanded="false" class="text-slate-500 text-2xl"><i
+                    class="bi bi-person-circle"></i></button>
+            <div id="profile-menu"
+                class="hidden absolute right-0 mt-2 w-34 bg-white rounded-lg shadow-2xs border border-slate-200 overflow-hidden z-50 transition-all duration-200 p-2">
+                <a href="{{ route('user.profil') }}" class="block px-2 py-1"><i
+                        class="bi bi-person-circle mr-2"></i>Profil</a>
+                <hr class="text-slate-200">
+                <form action="{{ route('logout') }}" method="post">
+                    @csrf
+                    <button type="submit" class="block px-2 py-1 cursor-pointer"><i
+                            class="bi bi-box-arrow-right mr-2"></i>Logout</button>
+                </form>
+            </div>
+        </div>
     </header>
 
     <div class="flex flex-1">
@@ -31,12 +45,6 @@
                             Buku</a></li>
                     <li><a href="{{ route('user.peminjaman') }}"
                             class="block px-3 py-2 {{ request()->routeIs('kelola-peminjaman') ? 'bg-slate-200 font-bold' : 'hover:font-semibold hover:bg-slate-100 hover:rounded-lg'}}">Peminjaman</a>
-                    </li>
-                    <li>
-                        <form action="{{ route('logout') }}" method="post">
-                            @csrf
-                            <button type="submit" class="block px-3 py-2">Logout</button>
-                        </form>
                     </li>
                 </ul>
             </div>
