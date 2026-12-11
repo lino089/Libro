@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('penerbit');
             $table->unsignedSmallInteger('tahun_terbit');
             $table->integer('stok')->default(0);
+            $table->string('cover')->nullable();
             $table->timestamps();
         });
     }
