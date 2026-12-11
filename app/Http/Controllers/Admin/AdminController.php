@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Auth;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Peminjaman;
+
 
 class AdminController extends Controller
 {

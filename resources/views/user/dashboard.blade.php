@@ -6,12 +6,12 @@
     <div class="grid grid-cols-1 md:grid-cols-2 w-full gap-6">
         <div class="bg-white border border-slate-200 shadow-xs p-4 rounded-lg">
             <h3 class="font-semibold text-2xl">Buku Dipinjam</h3>
-            <div class="font-bold text-4xl">10</div>
+            <div class="font-bold text-4xl">{{ $bukuDipinjam }}</div>
             <div class="text-base font-light">Semua buku yang sedang anda pinjam</div>
         </div>
         <div class="bg-white border border-slate-200 shadow-xs p-4 rounded-lg">
             <h3 class="font-semibold text-2xl">Menunggu Persejutuan</h3>
-            <div class="font-bold text-4xl">1</div>
+            <div class="font-bold text-4xl">{{ $pending }}</div>
             <div class="text-base font-light">Peminjaman yang masih menunggu persetujuan</div>
         </div>
     </div>
