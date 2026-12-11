@@ -32,6 +32,26 @@
                 @enderror
             </div>
 
+            
+            <div class="flex flex-col">
+                <label for="alamat" class="font-semibold">Alamat</label>
+                <input type="text" id="alamat" name="alamat" placeholder="Masukan Alamat Anda"
+                    class="p-2 border border-slate-200 rounded-lg">
+                @error('alamat')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            
+            <div class="flex flex-col">
+                <label for="no_telp" class="font-semibold">Nomor HP</label>
+                <input type="text" id="no_telp" name="no_telp" placeholder="Contoh : 08xxxxxxxxxx"
+                    class="p-2 border border-slate-200 rounded-lg">
+                @error('no_telp')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
             <div class="flex flex-col">
                 <label for="password" class="font-semibold">Password</label>
                 <input type="password" id="password" name="password" placeholder="Masukan password"

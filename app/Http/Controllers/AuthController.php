@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         $credential = $request->validate([
             'email' => 'required|email',
-            'password' => 'required|string'
+            'password' => 'required|string',
         ]);
 
         if (Auth::attempt($credential)) {
@@ -47,13 +47,17 @@ class AuthController extends Controller
         $credential = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|confirmed'
+            'password' => 'required|string|min:8|confirmed',
+            'alamat' => 'required|string|max:255',
+            'no_telp' => 'required|string|max:15'
         ]);
 
         $user = User::create([
             'name' => $credential['name'],
             'email' => $credential['email'],
             'password' => $credential['password'],
+            'alamat' => $credential['alamat'],
+            'no_telp' => $credential['no_telp'],
             'role' => 'user'
         ]);
 
