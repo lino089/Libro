@@ -22,12 +22,12 @@
                     class="bi bi-person-circle"></i></button>
             <div id="profile-menu"
                 class="hidden absolute right-0 mt-2 w-34 bg-white rounded-lg shadow-2xs border border-slate-200 overflow-hidden z-50 transition-all duration-200 p-2">
-                <a href="{{ route('admin.profil') }}" class="block px-2 py-1"><i
+                <a href="{{ route('admin.profil') }}" class="block px-2 py-1 hover:bg-slate-200 mb-2 transition-all duration-200 ease-in-out"><i
                         class="bi bi-person-circle mr-2"></i>Profil</a>
                 <hr class="text-slate-200">
                 <form action="{{ route('logout') }}" method="post">
                     @csrf
-                    <button type="submit" class="block px-2 py-1 cursor-pointer"><i class="bi bi-box-arrow-right mr-2"></i>Logout</button>
+                    <button type="submit" class="block px-2 py-1 cursor-pointer w-full hover:bg-slate-200 mt-2 transition-all duration-200 ease-in-out"><i class="bi bi-box-arrow-right mr-2"></i>Logout</button>
                 </form>
             </div>
         </div>
