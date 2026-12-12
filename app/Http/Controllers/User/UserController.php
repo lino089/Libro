@@ -21,7 +21,6 @@ class UserController extends Controller
         $bukuDipinjam = Peminjaman::where('user_id', $userId)->where('status', 'confirmed')->count();
         $pending = Peminjaman::where('user_id', $userId)->where('status', 'pending')->count();
 
-
         return view('user.dashboard', compact('bukuDipinjam', 'pending'));
     }
 

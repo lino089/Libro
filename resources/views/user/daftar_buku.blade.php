@@ -5,7 +5,7 @@
 @section('content')
     <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 w-full gap-3">
         <div class="bg-white border border-slate-200 rounded-lg shadow-xs p-4">
-            <div class="bg-slate-400 h-48 w-full mb-2 overflow-hidden">
+            <div class="bg-slate-400 h-48 mb-2 overflow-hidden">
                 <img src="" alt="Cover Buku" class="w-full h-full object-cover">
             </div>
             <h3 class="text-base font-semibold">Produk</h3>

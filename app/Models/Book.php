@@ -9,11 +9,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Book extends Model
 {
     protected $fillable = [
+        'isbn',
         'judul',
         'penulis',
         'penerbit',
         'tahun_terbit',
-        'stok'
+        'stok',
+        'genre',
+        'cover'
     ];
 
     public function peminjaman(): HasMany

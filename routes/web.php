@@ -29,6 +29,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/kelola-pengguna', [AdminController::class, 'kelolaPengguna'])->name('kelola-pengguna');
         Route::get('/kelola-peminjaman', [AdminController::class, 'kelolaPeminjaman'])->name('kelola-peminjaman');
         Route::get('/profil', [AdminController::class, 'profil'])->name('profil');
+        Route::put('/kelola-buku/{book}', [AdminController::class, 'updateBuku'])->name('buku.update');
     });
 
 Route::middleware(['auth', 'role:user'])

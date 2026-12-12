@@ -9,12 +9,13 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Peminjaman;
 use App\Models\Book;
+use Illuminate\Image\Transformations\Cover;
+use Illuminate\Support\Facades\Redirect;
 
 
 class AdminController extends Controller
 {
     public function dashboard(){
-        $user_id = Auth::id();
 
         $totalBuku = Book::count();
         $totalPengguna = User::where('role', 'user')->count();
@@ -27,7 +28,9 @@ class AdminController extends Controller
     }
 
     public function kelolaBuku(){
-        return view('admin.kelola_buku');
+        $books = Book::latest()->get();
+
+        return view('admin.kelola_buku', compact('books'));
     }
 
     public function kelolaPeminjaman(){
@@ -40,5 +43,24 @@ class AdminController extends Controller
 
     public function profil(){
         return view('admin.profil');
+    }
+
+
+
+    public function updateBuku (Request $request, Book $book){
+        $validated = $request->validate([
+            'isbn' => 'required|string|max:20|unique:books,isbn,' . $book->id,
+            'judul' => 'required|string|max:255',
+            'penulis' => 'requiried|string|max:255',
+            'penerbit' => 'requiried|string|max:255',
+            'tahun_terbit' => 'required|integer|min:1900|max:' . date('Y'),
+            'stok' => 'required|integer|min:0',
+            'genre' => 'required|string|max:50'
+            // 'cover' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048'
+        ]);
+
+        $book->update($validated);
+
+        return redirect()->route('admin.kelola-buku')->with('success', 'Data buku berhasil diperbarui.');
     }
 }
