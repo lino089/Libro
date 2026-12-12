@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Redirect;
 
 class AdminController extends Controller
 {
-    public function dashboard(){
+    public function dashboard()
+    {
 
         $totalBuku = Book::count();
         $totalPengguna = User::where('role', 'user')->count();
@@ -27,31 +28,36 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('totalBuku', 'totalPengguna', 'pending', 'bukuDipinjam', 'peminjaman'));
     }
 
-    public function kelolaBuku(){
+    public function kelolaBuku()
+    {
         $books = Book::latest()->get();
 
         return view('admin.kelola_buku', compact('books'));
     }
 
-    public function kelolaPeminjaman(){
+    public function kelolaPeminjaman()
+    {
         return view('admin.kelola_peminjaman');
     }
 
-    public function kelolaPengguna(){
+    public function kelolaPengguna()
+    {
         return view('admin.kelola_pengguna');
     }
 
-    public function profil(){
+    public function profil()
+    {
         return view('admin.profil');
     }
 
 
 
-    public function updateBuku (Request $request, Book $book){
+    public function updateBuku(Request $request, Book $book)
+    {
         $validated = $request->validate([
             'isbn' => 'required|string|max:20|unique:books,isbn,' . $book->id,
             'judul' => 'required|string|max:255',
-            'penulis' => 'requiried|string|max:255',
+            'penulis' => 'required|string|max:255',
             'penerbit' => 'requiried|string|max:255',
             'tahun_terbit' => 'required|integer|min:1900|max:' . date('Y'),
             'stok' => 'required|integer|min:0',
@@ -62,5 +68,23 @@ class AdminController extends Controller
         $book->update($validated);
 
         return redirect()->route('admin.kelola-buku')->with('success', 'Data buku berhasil diperbarui.');
+    }
+
+    public function createBuku(Request $request)
+    {
+        $validated = $request->validate([
+            'isbn' => 'required|string|max:20|unique:books,isbn',
+            'judul' => 'required|string|max:255',
+            'penulis' => 'required|string|max:255',
+            'penerbit' => 'required|string|max:255',
+            'tahun_terbit' => 'required|integer|min:1900|max:' . date('Y'),
+            'stok' => 'required|integer|min:0',
+            'genre' => 'required|string|max:50'
+            // 'cover' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048'
+        ]);
+
+        Book::create($validated);
+
+        return redirect()->route('admin.kelola-buku')->with('success', 'Data buku berhasil ditambahkan.');
     }
 }
