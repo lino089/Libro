@@ -22,6 +22,16 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credential)) {
+            if(!$request->user()->is_active){
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Akun Anda telah dinonaktifkan. Silahkan hubungi admin.'
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
 
             $target = match ($request->user()->role){

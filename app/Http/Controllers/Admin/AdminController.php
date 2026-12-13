@@ -108,15 +108,24 @@ class AdminController extends Controller
 
     public function kelolaPengguna()
     {
-        return view('admin.kelola_pengguna');
+        $user = User::where('role', 'user')->latest()->get();
+
+        return view('admin.kelola_pengguna', compact('user'));
+    }
+
+    public function toggleStatusPengguna(User $user){
+        $user->is_active = !$user->is_active;
+        $user->save();
+
+        $pesan = $user->is_active
+            ? 'Akun pengguna berhasil diaktifkan kembali.'
+            : 'Akun Pengguna berhasil dinonaktifkan';
+        
+        return back()->with('success', $pesan);
     }
 
     public function profil()
     {
         return view('admin.profil');
     }
-
-
-
-
 }

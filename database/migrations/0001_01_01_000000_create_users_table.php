@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('role', ['admin', 'user']);
             $table->string('no_telp')->nullable();
             $table->string('alamat')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });

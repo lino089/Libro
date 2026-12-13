@@ -30,6 +30,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::post('/kelola-buku/create', [AdminController::class, 'createBuku'])->name('buku.create');
 
         Route::get('/kelola-pengguna', [AdminController::class, 'kelolaPengguna'])->name('kelola-pengguna');
+        Route::patch('/kelola-pengguna/{user}/toggle-status', [AdminController::class, 'toggleStatusPengguna'])->name('pengguna.toggle-status');
 
         Route::get('/kelola-peminjaman', [AdminController::class, 'kelolaPeminjaman'])->name('kelola-peminjaman');
         Route::patch('/kelola-peminjaman/{peminjaman}/konfirmasi', [AdminController::class, 'konfirmasiPeminjaman'])->name('peminjaman.konfirmasi');
