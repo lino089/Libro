@@ -48,9 +48,10 @@ Route::middleware(['auth', 'role:user'])
         Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
 
         Route::get('/daftar-buku', [UserController::class, 'daftarBuku'])->name('daftar-buku');
+        Route::post('/daftar-buku/{book}/pinjam', [UserController::class, 'pinjamBuku'])->name('buku.pinjam');
 
         Route::get('/peminjaman', [UserController::class, 'peminjaman'])->name('peminjaman');
-        Route::delete('peminjaman/{peminjama}/batalkan', [UserController::class, 'batalkanPeminjaman'])->name('peminjaman.batalkan');
+        Route::delete('peminjaman/{peminjaman}/batalkan', [UserController::class, 'batalkanPeminjaman'])->name('peminjaman.batalkan');
 
         Route::get('/profil', [UserController::class, 'profil'])->name('profil');
     });

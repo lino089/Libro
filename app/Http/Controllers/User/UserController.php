@@ -6,12 +6,15 @@ use Auth;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Peminjaman;
+use App\Models\Book;
 
 class UserController extends Controller
 {
     public function daftarBuku()
     {
-        return view('user.daftar_buku');
+        $books = Book::latest()->get();
+
+        return view('user.daftar_buku', compact('books'));
     }
 
     public function dashboard()
@@ -31,6 +34,31 @@ class UserController extends Controller
         $peminjaman = Peminjaman::where('user_id', $userId)->latest()->get();
 
         return view('user.peminjaman', compact('peminjaman'));
+    }
+
+    public function pinjamBuku(Book $book){
+        if($book->stok < 1){
+            return back()->with('error', 'Maaf, stok buku ini sedang habis.');
+        }
+
+        $sudahPinjam = Peminjaman::where('user_id', Auth::id())
+            ->where('book_id', $book->id)
+            ->whereIn('status', ['pending', 'confirmed'])
+            ->exists();
+
+        if($sudahPinjam){
+            return back()->with('error', 'Anda sudah mengajukan atau sedang meminjam buku ini');
+        }
+
+        Peminjaman::create([
+            'user_id' => Auth::id(),
+            'book_id' => $book->id,
+            'tgl_pinjam' => now()->toDateString(),
+            'tgl_kembali' => now()->addDays(7)->toDateString(),
+            'status' => 'pending'
+        ]);
+
+        return back()->with('success', 'Pengajuan peminjaman berhasil dikirim, menunggu konfirmasi admin.');
     }
 
     public function batalkanPeminjaman(Peminjaman $peminjaman)

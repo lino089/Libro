@@ -24,10 +24,9 @@
                             <td class="px-4 py-3">{{ $pinjam->tgl_kembali }}</td>
                             <td class="px-4 py-3">{{ $pinjam->status }}</td>
                             <td class="px-4 py-3">
-                                <form action="">
                                     @if ($pinjam->status === 'pending')
-                                        <form action="{{ route('user.peminjaman.batalkan') }}" method="post"
-                                            onsubmit="return confirm('Yakin ingin membatalkan peminjaman ini?)">
+                                        <form action="{{ route('user.peminjaman.batalkan', $pinjam->id) }}" method="post"
+                                            onsubmit="return confirm('Yakin ingin membatalkan peminjaman ini?')">
                                             @csrf
                                             @method('delete')
                                             <button type="submit"
@@ -36,7 +35,6 @@
                                     @else
                                         <span class="text-slate-400 text-xs">-</span>
                                     @endif
-                                </form>
                             </td>
                         </tr>
                     @empty
