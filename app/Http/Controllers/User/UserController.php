@@ -18,10 +18,11 @@ class UserController extends Controller
     {
         $userId = Auth::id();
 
-        $bukuDipinjam = Peminjaman::where('user_id', $userId)->where('status', 'confirmed')->count();
+        $totalBukuDipinjam = Peminjaman::where('user_id', $userId)->where('status', 'confirmed')->count();
         $pending = Peminjaman::where('user_id', $userId)->where('status', 'pending')->count();
+        $bukuDipinjam = Peminjaman::where('user_id', $userId)->where('status', 'pending')->latest()->get();
 
-        return view('user.dashboard', compact('bukuDipinjam', 'pending'));
+        return view('user.dashboard', compact('totalBukuDipinjam', 'pending', 'bukuDipinjam'));
     }
 
     public function peminjaman()
