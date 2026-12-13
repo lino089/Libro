@@ -273,7 +273,7 @@
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                closeModal('detail-model');
+                closeModal('detail-modal');
                 closeModal('edit-modal');
                 closeModal('create-modal');
             }

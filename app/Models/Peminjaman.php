@@ -9,8 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Peminjaman extends Model
 {
     protected $fillable = [
+        'user_id',
+        'book_id',
         'tgl_pinjam',
-        'tgl_kembali'
+        'tgl_kembali',
+        'status'
     ];
 
     protected function casts(): array{

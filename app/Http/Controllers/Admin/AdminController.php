@@ -11,6 +11,7 @@ use App\Models\Peminjaman;
 use App\Models\Book;
 use Illuminate\Image\Transformations\Cover;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\DB;
 
 
 class AdminController extends Controller
@@ -34,23 +35,6 @@ class AdminController extends Controller
 
         return view('admin.kelola_buku', compact('books'));
     }
-
-    public function kelolaPeminjaman()
-    {
-        return view('admin.kelola_peminjaman');
-    }
-
-    public function kelolaPengguna()
-    {
-        return view('admin.kelola_pengguna');
-    }
-
-    public function profil()
-    {
-        return view('admin.profil');
-    }
-
-
 
     public function updateBuku(Request $request, Book $book)
     {
@@ -87,4 +71,52 @@ class AdminController extends Controller
 
         return redirect()->route('admin.kelola-buku')->with('success', 'Data buku berhasil ditambahkan.');
     }
+
+    public function kelolaPeminjaman()
+    {
+        $peminjam = Peminjaman::with(['user', 'book'])->latest()->get();
+
+        return view('admin.kelola_peminjaman', compact('peminjam'));
+    }
+
+    public function konfirmasiPeminjaman(Peminjaman $peminjaman){
+        if($peminjaman->status !== 'pending'){
+            return back()->with('error', 'Peminjaman ini sudah diproses sebelumnya.');
+        }
+
+        if($peminjaman->book->stok < 1){
+            return back()->with('error', 'Stok buku habis, tidak bisa dikonfirmasi.');
+        }
+
+        DB::transaction(function () use ($peminjaman) {
+            $peminjaman->book->decrement('stok');
+            $peminjaman->update(['status' => 'comfirmed']);
+        });
+
+        return back()->with('success', 'Peminjaman berhasil dikonfirmasi.');
+    }
+
+    public function tolakPeminjaman(Peminjaman $peminjaman){
+        if($peminjaman->status !== 'pending'){
+            return back()->with('error', 'Peminjaman ini sudah diproses sebelumnya.');
+        }
+
+        $peminjaman->update(['status' => 'reject']);
+
+        return back()->with('success', 'Peminjaman telah ditolak.');
+    }
+
+    public function kelolaPengguna()
+    {
+        return view('admin.kelola_pengguna');
+    }
+
+    public function profil()
+    {
+        return view('admin.profil');
+    }
+
+
+
+
 }
