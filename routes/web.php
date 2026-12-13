@@ -46,7 +46,11 @@ Route::middleware(['auth', 'role:user'])
     ->name('user.')
     ->group(function () {
         Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
+
         Route::get('/daftar-buku', [UserController::class, 'daftarBuku'])->name('daftar-buku');
+
         Route::get('/peminjaman', [UserController::class, 'peminjaman'])->name('peminjaman');
+        Route::delete('peminjaman/{peminjama}/batalkan', [UserController::class, 'batalkanPeminjaman'])->name('peminjaman.batalkan');
+
         Route::get('/profil', [UserController::class, 'profil'])->name('profil');
     });

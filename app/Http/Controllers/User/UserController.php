@@ -27,7 +27,25 @@ class UserController extends Controller
 
     public function peminjaman()
     {
-        return view('user.peminjaman');
+        $userId = Auth::id();
+        $peminjaman = Peminjaman::where('user_id', $userId)->latest()->get();
+
+        return view('user.peminjaman', compact('peminjaman'));
+    }
+
+    public function batalkanPeminjaman(Peminjaman $peminjaman)
+    {
+        if($peminjaman->user_id !== Auth::id()){
+            abort(403, 'Akses ditolak.');
+        }
+
+        if($peminjaman->status !== 'pending'){
+            return back()->with('error', 'peminjaman yang sudah diproses tidak dapat dibatalkan.');
+        }
+
+        $peminjaman->delete();
+
+        return back()->with('success', 'Pengajuan peminjaman berhasil dibatalkan.');
     }
 
     public function profil()
